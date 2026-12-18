@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajarshi Sen | Assistant Professor, Dept. of ECE, NERIST</title>
+  <meta name="description" content="Academic research website of Rajarshi Sen, Assistant Professor in Electronics and Communication Engineering at NERIST. Research in electromagnetics, RF and microwave engineering, gyromagnetic media, and photonic spin." />
+  <link rel="canonical" href="https://senrajarshi08.github.io/" />
+  <meta name="theme-color" content="#B91C1C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rajarshi Sen | Electromagnetics, RF & Microwave Engineering" />
+  <meta property="og:description" content="Academic research, publications, teaching, and interactive electromagnetics tools by Rajarshi Sen, NERIST." />
+  <meta property="og:url" content="https://senrajarshi08.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI/Body), JetBrains Mono (Equations/BibTeX/DOIs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            cardinal: '#B91C1C',
+            cardinalDark: '#991B1B',
+            ink: '#0F172A',
+            inkSoft: '#334155',
+            paper: '#FFFFFF',
+            editorial: '#F8FAFC',
+            obsidian: '#0B1120',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent Light/Dark Flash on Initial Load -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* Smooth sub-page tab transition */
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: tabFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .app-panel {
+      display: none;
+    }
+    .app-panel.active {
+      display: block;
+      animation: tabFadeIn 0.25s ease-out forwards;
+    }
+    /* Custom range slider styling for Interactive Lab */
+    input[type="range"].em-slider {
+      accent-color: #B91C1C;
+    }
+    .dark input[type="range"].em-slider {
+      accent-color: #EF4444;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-paper text-ink dark:bg-obsidian dark:text-slate-200 font-sans antialiased selection:bg-red-100 selection:text-red-950 dark:selection:bg-red-900/50 dark:selection:text-red-100 transition-colors duration-300">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-paper/95 dark:bg-obsidian/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between">
+      <!-- Left: Official NERIST Logo (Unaltered) + Faculty Name -->
+      <a href="#home" data-route="home" class="route-link flex items-center gap-3.5 group min-w-0">
+        <!-- Crisp white rounded badge so the red NERIST emblem renders cleanly in both light & dark modes -->
+        <div class="w-11 h-11 rounded-lg bg-white border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
+          <!-- Minimal NERIST-style monogram fallback; no external logo asset required. -->
+          <svg id="nerist-logo-fallback" class="w-7 h-7 text-cardinal" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.6" />
+            <text x="16" y="19.5" text-anchor="middle" fill="currentColor" font-family="Newsreader, Georgia, serif" font-size="9.5" font-weight="700">N</text>
+          </svg>
+        </div>
+
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-lg sm:text-[19px] font-semibold tracking-tight text-ink dark:text-white group-hover:text-cardinal dark:group-hover:text-red-400 transition-colors">
+            Rajarshi Sen
+          </span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">
+            Dept. of ECE &bull; NERIST
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Sub-Page Tabs with Cardinal Red Active Underline -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center h-full gap-1">
+        <a href="#home" data-route="home" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Home</a>
+        <a href="#research" data-route="research" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Research</a>
+        <a href="#publications" data-route="publications" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Publications</a>
+        <a href="#apps" data-route="apps" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Interactive Apps</a>
+        <a href="#teaching" data-route="teaching" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Teaching</a>
+        <a href="#contact" data-route="contact" class="nav-tab route-link h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors">Contact</a>
+
+        <div class="w-px h-5 bg-slate-200 dark:bg-slate-800 mx-2.5"></div>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-editorial dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-cardinal dark:hover:border-red-400 hover:text-cardinal dark:hover:text-red-400 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode"
+          class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-editorial dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+          class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-editorial dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-paper dark:bg-obsidian px-5 py-3 space-y-1 text-sm font-medium">
+      <a href="#home" data-route="home" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Home</a>
+      <a href="#research" data-route="research" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Research</a>
+      <a href="#publications" data-route="publications" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Publications</a>
+      <a href="#apps" data-route="apps" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Interactive Apps</a>
+      <a href="#teaching" data-route="teaching" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Teaching</a>
+      <a href="#contact" data-route="contact" class="mobile-nav-tab route-link block px-3 py-2.5 rounded-lg transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SUB-PAGE VIEWS ==================== -->
+  <main class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: HOME (#home)                                       -->
+    <!-- ========================================================= -->
+    <section id="tab-home" class="tab-panel active" aria-label="Home">
+      <!-- MIT / Stanford-style Two-Column Academic Hero -->
+      <div class="bg-editorial dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left Column: Identity, Bio, Links -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center px-3 py-1 rounded-md bg-cardinal text-white text-xs font-semibold tracking-wide">
+                  Assistant Professor
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300">
+                  IEEE Member &bull; IEEE MTT-S &bull; IEEE AP-S
+                </span>
+              </div>
+
+              <div>
+                <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink dark:text-white leading-[1.1]">
+                  Rajarshi Sen
+                </h1>
+                <p class="mt-2 text-base sm:text-lg font-medium text-inkSoft dark:text-slate-200">
+                  Department of Electronics and Communication Engineering (ECE)
+                </p>
+                <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400">
+                  North Eastern Regional Institute of Science and Technology (NERIST), Nirjuli, Arunachal Pradesh &ndash; 791109, India
+                </p>
+              </div>
+
+              <p class="text-sm sm:text-[15.5px] text-inkSoft dark:text-slate-300 leading-relaxed max-w-2xl">
+                I am a faculty member in the Department of Electronics and Communication Engineering at NERIST. My research investigates theoretical and applied electromagnetics, focusing on wave&ndash;matter interactions in gyromagnetic, antiferromagnetic, and complex anisotropic media. By uniting first-principles electrodynamics with photonic spin, Poynting vector spin, and reactive power dynamics, my work establishes governing physical principles for compact, tunable, and nonreciprocal microwave and photonic devices&mdash;including unidirectional waveguides and subwavelength &mu;-near-zero (MNZ) absorbers and isolators.
+              </p>
+
+              <!-- Quick Action Links -->
+              <div class="pt-1 flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px] font-medium">
+                <a href="mailto:rjs@nerist.ac.in"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink dark:bg-cardinal text-white hover:bg-cardinal dark:hover:bg-cardinalDark transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                  rjs@nerist.ac.in
+                </a>
+                <a href="tel:+917002945383"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-ink dark:text-slate-200 hover:border-cardinal dark:hover:border-red-400 transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                  +91 70029 45383
+                </a>
+                <a href="https://scholar.google.com/scholar?q=%22Rajarshi+Sen%22+NERIST+electromagnetics" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+                  Google Scholar
+                </a>
+                <a href="https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&queryText=Rajarshi%20Sen" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+                  IEEE Xplore
+                </a>
+                <a href="https://devweb.nerist.ac.in/faculty/rajarshi-sen/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+                  NERIST Profile
+                </a>
+                <a href="https://in.linkedin.com/in/rajarshi-sen-92446a140" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+                  LinkedIn
+                </a>
+                <a href="https://github.com/senrajarshi08" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+                  GitHub
+                </a>
+                <a href="mailto:rjs@nerist.ac.in?subject=Request%20for%20CV"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-cardinal dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors font-semibold">
+                  Request CV
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Profile Monogram Card -->
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-end">
+              <div class="w-full max-w-[300px] rounded-xl bg-paper dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 shadow-sm">
+                <div class="relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <!-- Initials-based profile card; a portrait can be added later if supplied. -->
+                  <div id="profile-fallback" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-editorial dark:bg-slate-900">
+                    <span class="font-serif text-6xl sm:text-7xl font-semibold text-ink dark:text-slate-200 tracking-wider">RS</span>
+                    <span class="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Electromagnetics</span>
+                    <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">RF &amp; Microwave Engineering</span>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 px-1">
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Electromagnetics &amp; Photonics Research
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research Highlights Strip -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-1">Research Program</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink dark:text-white tracking-tight">Core Research Themes</h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-medium">
+            <a href="#research" data-route="research" class="route-link text-cardinal dark:text-red-400 hover:underline">Explore Research &rarr;</a>
+            <a href="#apps" data-route="apps" class="route-link text-inkSoft dark:text-slate-300 hover:text-cardinal dark:hover:text-red-400 transition-colors">Launch Interactive Lab &rarr;</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="#research" data-route="research" class="route-link group p-5 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-cardinal dark:hover:border-red-400 transition-all">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">01</span>
+            <h3 class="mt-1.5 font-serif text-base font-semibold text-ink dark:text-white group-hover:text-cardinal dark:group-hover:text-red-400 transition-colors">Gyromagnetic &amp; Isofrequency Topology</h3>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Elliptical &amp; hyperbolic surfaces, strong gyrotropy, and MnF<sub>2</sub> antiferromagnets.</p>
+          </a>
+
+          <a href="#research" data-route="research" class="route-link group p-5 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-cardinal dark:hover:border-red-400 transition-all">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">02</span>
+            <h3 class="mt-1.5 font-serif text-base font-semibold text-ink dark:text-white group-hover:text-cardinal dark:group-hover:text-red-400 transition-colors">Photonic Spin &amp; MNZ Absorption</h3>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Spin-governed subwavelength absorption and compact SIW isolators.</p>
+          </a>
+
+          <a href="#research" data-route="research" class="route-link group p-5 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-cardinal dark:hover:border-red-400 transition-all">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">03</span>
+            <h3 class="mt-1.5 font-serif text-base font-semibold text-ink dark:text-white group-hover:text-cardinal dark:group-hover:text-red-400 transition-colors">Nonreciprocal FDF Waveguides</h3>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Cutoff-less confinement, unidirectional power flow, and negative group velocity.</p>
+          </a>
+
+          <a href="#apps" data-route="apps" class="route-link group p-5 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-cardinal dark:hover:border-red-400 transition-all">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">04 &bull; LIVE APP</span>
+            <h3 class="mt-1.5 font-serif text-base font-semibold text-ink dark:text-white group-hover:text-cardinal dark:group-hover:text-red-400 transition-colors">Poynting Vector Spin &amp; Interactive Lab</h3>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Explore backward power flow, Stokes circles, and 2D isofrequency curves live.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Recent Selected Publications Preview (Top 3) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-1">Selected Scholarship</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink dark:text-white tracking-tight">Recent Publications</h2>
+          </div>
+          <a href="#publications" data-route="publications" class="route-link text-sm font-semibold text-cardinal dark:text-red-400 hover:underline">
+            View all 6 publications &rarr;
+          </a>
+        </div>
+
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800">
+          <!-- Top 1 -->
+          <article class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-red-50 text-cardinal border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-900">IEEE TAP &bull; May 2026</span>
+                <span class="text-xs text-slate-400 font-mono">Journal Article</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-ink dark:text-white leading-snug">
+                Poynting Vector Spin in a Gyromagnetic Medium and Its Impact on Backward Power Flow in Waveguiding Structures
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <strong class="text-ink dark:text-slate-200">Rajarshi Sen</strong>, Sarang Pendharker &mdash; <em>IEEE Transactions on Antennas and Propagation</em>, vol. 74, no. 5, pp. 4644&ndash;4655, May 2026.
+              </p>
+            </div>
+            <a href="https://doi.org/10.1109/TAP.2026.3666814" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+              DOI &nearr;
+            </a>
+          </article>
+
+          <!-- Top 2 -->
+          <article class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-red-50 text-cardinal border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-900">Phys. Rev. A &bull; Aug 2025</span>
+                <span class="text-xs text-slate-400 font-mono">Journal Article</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-ink dark:text-white leading-snug">
+                Photonic-spin-governed absorption in a &mu;-near-zero subwavelength gyromagnetic cylinder
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <strong class="text-ink dark:text-slate-200">Rajarshi Sen</strong>, Sarang Pendharker &mdash; <em>Physical Review A</em>, vol. 112, no. 2, 023506, August 2025.
+              </p>
+            </div>
+            <a href="https://doi.org/10.1103/8kyf-gcd1" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+              DOI &nearr;
+            </a>
+          </article>
+
+          <!-- Top 3 -->
+          <article class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">Springer LNEE &bull; 2024</span>
+                <span class="text-xs text-slate-400 font-mono">Book Chapter</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-ink dark:text-white leading-snug">
+                Gyrotropic Confinement in Gyromagnetic Medium-Encased Dielectric Structures
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <strong class="text-ink dark:text-slate-200">Rajarshi Sen</strong>, Sarang Pendharker &mdash; <em>Advances in Photonics Integrated Circuits, LASER and Applications</em>, LNEE vol. 1241, Ch. 9, pp. 73&ndash;80, Springer, 2024.
+              </p>
+            </div>
+            <a href="https://doi.org/10.1007/978-981-97-6164-7_9" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-300 hover:border-cardinal hover:text-cardinal dark:hover:border-red-400 dark:hover:text-red-400 transition-colors">
+              DOI &nearr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: RESEARCH (#research)                               -->
+    <!-- ========================================================= -->
+    <section id="tab-research" class="tab-panel" aria-label="Research">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-2">Research Group &amp; Program</p>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink dark:text-white tracking-tight">
+            Electromagnetics, Photonic Spin &amp; Complex Media
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Our research combines analytical electrodynamics, full-wave computational electromagnetics, and experimental microwave validation to uncover fundamental wave&ndash;matter interactions in gyromagnetic, antiferromagnetic, and nonreciprocal structures.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Theme 1 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 items-center">
+            <div class="md:col-span-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 180 120" class="w-full h-28" fill="none" aria-hidden="true">
+                <path d="M40 16 C64 42, 64 78, 40 104" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M140 16 C116 42, 116 78, 140 104" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="90" cy="60" rx="18" ry="26" fill="#B91C1C" fill-opacity="0.1" stroke="#0F172A" class="dark:stroke-slate-300" stroke-width="1.8"/>
+                <line x1="90" y1="12" x2="90" y2="108" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="20" y1="60" x2="160" y2="60" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+                <text x="148" y="55" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">kx</text>
+                <text x="95" y="20" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">kz</text>
+              </svg>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <span class="font-mono text-xs text-cardinal dark:text-red-400 font-semibold">01 &bull; BULK DISPERSION &amp; TOPOLOGY</span>
+              <h2 class="font-serif text-2xl font-semibold text-ink dark:text-white">Gyromagnetic Media &amp; Isofrequency Surface Topology</h2>
+              <p class="text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+                We investigate how off-diagonal gyrotropic terms (<span class="font-mono text-xs">&kappa;'</span>) in the Polder permeability tensor govern the existence and topology of elliptical and hyperbolic isofrequency surfaces. Under strong gyrotropy (<span class="font-mono text-xs">|&kappa;'| &gt; |&mu;'|</span>), gyrotropy can completely suppress an existing mode or support an otherwise nonexistent propagating surface&mdash;extending to all-negative permeability regimes in canted antiferromagnets such as <span class="font-mono text-xs">MnF<sub>2</sub></span> at millimeter-wave and terahertz frequencies.
+              </p>
+              <div class="pt-1">
+                <a href="#apps" data-route="apps" class="route-link inline-flex items-center text-xs font-semibold text-cardinal dark:text-red-400 hover:underline">
+                  Open Interactive Isofrequency Explorer &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Theme 2 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 items-center">
+            <div class="md:col-span-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 180 120" class="w-full h-28" fill="none" aria-hidden="true">
+                <path d="M18 60 Q 33 38, 48 60 T 78 60" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+                <path d="M84 48 C96 36, 110 42, 108 60" stroke="#D97706" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M84 72 C96 84, 110 78, 108 60" stroke="#D97706" stroke-width="1.6" stroke-linecap="round"/>
+                <rect x="112" y="24" width="20" height="72" rx="10" fill="#B91C1C" fill-opacity="0.18" stroke="#B91C1C" stroke-width="1.8"/>
+                <line x1="148" y1="84" x2="148" y2="36" stroke="#334155" class="dark:stroke-slate-300" stroke-width="1.6"/>
+                <polygon points="148,32 144,40 152,40" fill="#334155" class="dark:fill-slate-300"/>
+                <text x="142" y="98" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">H0</text>
+              </svg>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <span class="font-mono text-xs text-cardinal dark:text-red-400 font-semibold">02 &bull; SUBWAVELENGTH PHOTONICS</span>
+              <h2 class="font-serif text-2xl font-semibold text-ink dark:text-white">Photonic Spin &amp; Spin-Governed Subwavelength Absorption</h2>
+              <p class="text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+                In gyromagnetic media, material-locked photonic spin (<span class="font-mono text-xs">S = Im(H* &times; H)</span>) violates universal spin-momentum locking, creating asymmetric guided modes and gyrotropy-induced cutoff. Near the &mu;-near-zero (MNZ) frequency, subwavelength gyromagnetic rods exhibit sharp, spin-dependent absorption with suppressed scattering&mdash;enabling nonreciprocal reflection arrays and experimentally validated compact substrate-integrated waveguide (SIW) isolators.
+              </p>
+            </div>
+          </article>
+
+          <!-- Theme 3 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 items-center">
+            <div class="md:col-span-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 180 120" class="w-full h-28" fill="none" aria-hidden="true">
+                <rect x="22" y="22" width="136" height="22" rx="3" fill="#B91C1C" fill-opacity="0.12" stroke="#B91C1C" stroke-width="1.4"/>
+                <rect x="22" y="49" width="136" height="22" rx="3" fill="#0F172A" fill-opacity="0.08" stroke="#0F172A" class="dark:stroke-slate-300" stroke-width="1.6"/>
+                <rect x="22" y="76" width="136" height="22" rx="3" fill="#B91C1C" fill-opacity="0.12" stroke="#B91C1C" stroke-width="1.4"/>
+                <line x1="42" y1="60" x2="132" y2="60" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+                <polygon points="138,60 128,55 128,65" fill="#B91C1C"/>
+                <text x="30" y="36" fill="#991B1B" class="dark:fill-red-300" font-family="JetBrains Mono, monospace" font-size="8.5">Ferrite (-H0)</text>
+                <text x="30" y="90" fill="#991B1B" class="dark:fill-red-300" font-family="JetBrains Mono, monospace" font-size="8.5">Ferrite (+H0)</text>
+              </svg>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <span class="font-mono text-xs text-cardinal dark:text-red-400 font-semibold">03 &bull; GUIDED-WAVE NONRECIPROCITY</span>
+              <h2 class="font-serif text-2xl font-semibold text-ink dark:text-white">Nonreciprocal Waveguides &amp; Unidirectional Power Flow</h2>
+              <p class="text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+                By exploiting strong gyrotropy-enforced evanescence in oppositely biased ferrite claddings, we design Ferrite-Dielectric-Ferrite (FDF) waveguides that confine TE modes inside a low-permittivity dielectric core without a lower thickness cutoff. These structures support unidirectional forward power flow for both forward and backward phase propagation along with magnetically tunable negative group velocity.
+              </p>
+            </div>
+          </article>
+
+          <!-- Theme 4 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 items-center">
+            <div class="md:col-span-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 180 120" class="w-full h-28" fill="none" aria-hidden="true">
+                <circle cx="52" cy="60" r="32" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="20" y1="60" x2="84" y2="60" stroke="#CBD5E1" stroke-width="1"/>
+                <line x1="52" y1="28" x2="52" y2="92" stroke="#CBD5E1" stroke-width="1"/>
+                <path d="M84 60 A32 32 0 0 1 52 92" stroke="#B91C1C" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M104 82 L156 38 L156 76 Z" fill="#B91C1C" fill-opacity="0.1"/>
+                <ellipse cx="148" cy="57" rx="9" ry="20" transform="rotate(-14 148 57)" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <line x1="104" y1="82" x2="152" y2="54" stroke="#0F172A" class="dark:stroke-slate-200" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">
+              <span class="font-mono text-xs text-cardinal dark:text-red-400 font-semibold">04 &bull; POWER FLOW &amp; REACTIVE DYNAMICS</span>
+              <h2 class="font-serif text-2xl font-semibold text-ink dark:text-white">Poynting Vector Spin &amp; Reactive Power Dynamics</h2>
+              <p class="text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+                We analyze the complex time-averaged Poynting vector (CTAPV) and the elliptical rotation of the instantaneous Poynting vector (IPV) in gyromagnetic bulk media and waveguides. Using a Poincaré circle Stokes parameter representation (<span class="font-mono text-xs">S<sub>1</sub></span> vs. <span class="font-mono text-xs">S<sub>3</sub></span>), we connect transverse reactive power to backward power propagation, exact crossover nulls (<span class="font-mono text-xs">y<sub>c</sub></span>), opposing surface currents, and nonuniform wave impedance.
+              </p>
+              <div class="pt-1">
+                <a href="#apps" data-route="apps" class="route-link inline-flex items-center text-xs font-semibold text-cardinal dark:text-red-400 hover:underline">
+                  Launch Ferrite Waveguide Power Visualizer &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PUBLICATIONS (#publications)                       -->
+    <!-- ========================================================= -->
+    <section id="tab-publications" class="tab-panel" aria-label="Publications">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-2">Peer-Reviewed Record</p>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink dark:text-white tracking-tight">Publications</h1>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Complete list of 6 peer-reviewed journal articles, conference proceedings, and book chapters.
+            </p>
+          </div>
+
+          <!-- Filter Tabs & Live Search -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-800" role="tablist" aria-label="Filter publications">
+              <button type="button" data-filter="all" class="pub-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-cardinal text-white transition-all">All (6)</button>
+              <button type="button" data-filter="journal" class="pub-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-ink dark:hover:text-white transition-all">Journals (3)</button>
+              <button type="button" data-filter="conference" class="pub-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-ink dark:hover:text-white transition-all">Conferences (2)</button>
+              <button type="button" data-filter="chapter" class="pub-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-ink dark:hover:text-white transition-all">Book Chapters (1)</button>
+            </div>
+
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input
+                id="pub-search"
+                type="search"
+                placeholder="Search title, venue, year..."
+                aria-label="Search publications"
+                class="w-full sm:w-56 pl-9 pr-3.5 py-2 text-xs rounded-xl bg-paper dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cardinal/25 focus:border-cardinal transition-all"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications Container -->
+        <div id="publications-list" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: INTERACTIVE APPS (#apps)                           -->
+    <!-- ========================================================= -->
+    <section id="tab-apps" class="tab-panel" aria-label="Interactive Electromagnetics Lab">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mb-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-2">Interactive Electromagnetics Lab</p>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink dark:text-white tracking-tight">
+            Interactive Physics Visualizers
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Real-time browser-based analytical visualizers accompanying our published research on gyromagnetic waveguides, Poynting vector spin, and isofrequency surfaces.
+          </p>
+        </div>
+
+        <!-- Internal App Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4" role="tablist" aria-label="Interactive Apps">
+          <button type="button" data-app="app1" class="app-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cardinal text-white transition-colors">
+            1. Ferrite Waveguide TE<sub>10</sub> &amp; Backward Power Flow
+          </button>
+          <button type="button" data-app="app2" class="app-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-inkSoft dark:text-slate-300 hover:border-cardinal transition-colors">
+            2. Isofrequency Curve &amp; Photonic Spin Explorer
+          </button>
+          <button type="button" data-app="app3" class="app-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-inkSoft dark:text-slate-300 hover:border-cardinal transition-colors">
+            3. Upcoming Apps &amp; Modules
+          </button>
+        </div>
+
+        <!-- ==================== APP 1: FERRITE WAVEGUIDE TE10 ==================== -->
+        <div id="app-panel-app1" class="app-panel active space-y-6">
+          <div class="p-5 sm:p-6 rounded-2xl bg-editorial dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+              <div>
+                <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">IEEE TAP 2026 &bull; ANALYTICAL MODEL (f = 7 GHz, &epsilon;<sub>f</sub> = 15)</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink dark:text-white">
+                  Ferrite-Filled Rectangular Waveguide TE<sub>10</sub> Visualizer
+                </h2>
+              </div>
+              <div id="wg-status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
+                Propagating Mode
+              </div>
+            </div>
+
+            <!-- Controls Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-mono">
+                  <label for="wg-kappa" class="font-semibold text-ink dark:text-slate-200">Gyrotropy &kappa;'</label>
+                  <span id="wg-kappa-val" class="text-cardinal dark:text-red-400 font-semibold">0.68</span>
+                </div>
+                <input id="wg-kappa" type="range" min="0" max="1.24" step="0.01" value="0.68" class="em-slider w-full" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-mono">
+                  <label for="wg-mu" class="font-semibold text-ink dark:text-slate-200">Permeability &mu;'</label>
+                  <span id="wg-mu-val" class="text-cardinal dark:text-red-400 font-semibold">2.00</span>
+                </div>
+                <input id="wg-mu" type="range" min="1.0" max="3.0" step="0.05" value="2.00" class="em-slider w-full" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-mono">
+                  <label for="wg-width" class="font-semibold text-ink dark:text-slate-200">Width a (mm)</label>
+                  <span id="wg-width-val" class="text-cardinal dark:text-red-400 font-semibold">5.0</span>
+                </div>
+                <input id="wg-width" type="range" min="4.0" max="10.0" step="0.2" value="5.0" class="em-slider w-full" />
+              </div>
+
+              <div class="space-y-1.5">
+                <span class="block text-xs font-mono font-semibold text-ink dark:text-slate-200">Propagation &amp; Heatmap</span>
+                <div class="flex gap-1.5">
+                  <button id="wg-dir-btn" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-ink dark:text-white hover:border-cardinal transition-colors">
+                    +x Forward
+                  </button>
+                  <select id="wg-heatmap-mode" aria-label="Heatmap field selection" class="flex-1 px-2 py-1.5 rounded-lg text-xs font-mono bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-ink dark:text-white">
+                    <option value="sz">Spin Sz</option>
+                    <option value="hy">Re(Hy)</option>
+                    <option value="ez">Re(Ez)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Readout Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs font-mono">
+              <div class="p-3 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span class="block text-[10px] text-slate-400">k<sub>x</sub> / k<sub>0</sub></span>
+                <span id="wg-kx-out" class="text-sm font-semibold text-ink dark:text-white">--</span>
+              </div>
+              <div class="p-3 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span class="block text-[10px] text-slate-400">Crossover y<sub>c</sub></span>
+                <span id="wg-yc-out" class="text-sm font-semibold text-cardinal dark:text-red-400">--</span>
+              </div>
+              <div class="p-3 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span class="block text-[10px] text-slate-400">&mu;<sub>eff</sub></span>
+                <span id="wg-mueff-out" class="text-sm font-semibold text-ink dark:text-white">--</span>
+              </div>
+              <div class="p-3 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span class="block text-[10px] text-slate-400">Analytical Formula</span>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">y<sub>c</sub>=(a/&pi;)atan(&mu;'k<sub>x</sub>/&kappa;'k<sub>y</sub>)</span>
+              </div>
+            </div>
+
+            <!-- 3 Real-Time HTML5 Canvas Plots -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <!-- Plot A: Re(Px) vs y -->
+              <div class="p-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-mono font-semibold text-ink dark:text-slate-200 mb-2">(a) Power Flow Re(P<sub>x</sub>) &amp; Null y<sub>c</sub></p>
+                <div class="w-full h-56 relative">
+                  <canvas id="canvas-wg-power" class="w-full h-full block"></canvas>
+                </div>
+              </div>
+
+              <!-- Plot B: 2D Cross-Section Heatmap -->
+              <div class="p-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p id="wg-heatmap-title" class="text-xs font-mono font-semibold text-ink dark:text-slate-200 mb-2">(b) 2D Cross-Section: Photonic Spin S<sub>z</sub></p>
+                <div class="w-full h-56 relative">
+                  <canvas id="canvas-wg-heatmap" class="w-full h-full block"></canvas>
+                </div>
+              </div>
+
+              <!-- Plot C: Stokes Poincaré Circle (S1 vs S3) -->
+              <div class="p-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-mono font-semibold text-ink dark:text-slate-200 mb-2">(c) Stokes Poincaré Circle (S<sub>1</sub> vs S<sub>3</sub>)</p>
+                <div class="w-full h-56 relative">
+                  <canvas id="canvas-wg-stokes" class="w-full h-full block"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== APP 2: ISOFREQUENCY & PHOTONIC SPIN ==================== -->
+        <div id="app-panel-app2" class="app-panel space-y-6">
+          <div class="p-5 sm:p-6 rounded-2xl bg-editorial dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+              <div>
+                <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">PHYSICAL REVIEW A 2022 &bull; 2D K-SPACE (k<sub>x</sub>/k<sub>0</sub> vs k<sub>z</sub>/k<sub>0</sub>, &epsilon;<sub>r</sub> = 14)</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink dark:text-white">
+                  Gyromagnetic Isofrequency Curve &amp; Photonic Spin Explorer
+                </h2>
+              </div>
+              <div id="ifc-regime-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-red-50 text-cardinal border border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800">
+                Elliptical Regime
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Sliders & Presets -->
+              <div class="lg:col-span-4 space-y-5 p-5 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs font-mono">
+                    <label for="ifc-mu" class="font-semibold text-ink dark:text-slate-200">Permeability &mu;'</label>
+                    <span id="ifc-mu-val" class="text-cardinal dark:text-red-400 font-semibold">1.50</span>
+                  </div>
+                  <input id="ifc-mu" type="range" min="-3.0" max="3.0" step="0.05" value="1.50" class="em-slider w-full" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs font-mono">
+                    <label for="ifc-kappa" class="font-semibold text-ink dark:text-slate-200">Gyrotropy &kappa;'</label>
+                    <span id="ifc-kappa-val" class="text-cardinal dark:text-red-400 font-semibold">0.80</span>
+                  </div>
+                  <input id="ifc-kappa" type="range" min="-3.5" max="3.5" step="0.05" value="0.80" class="em-slider w-full" />
+                </div>
+
+                <!-- Quick Physics Presets -->
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                  <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Quick Topological Presets</p>
+                  <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+                    <button type="button" data-preset="1.5,0.75" class="ifc-preset-btn px-2.5 py-1.5 rounded-lg bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cardinal text-left">2 Ellipses</button>
+                    <button type="button" data-preset="1.0,1.6" class="ifc-preset-btn px-2.5 py-1.5 rounded-lg bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cardinal text-left">1 Ellipse (Strong &kappa;')</button>
+                    <button type="button" data-preset="-1.5,-0.5" class="ifc-preset-btn px-2.5 py-1.5 rounded-lg bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cardinal text-left">1 Hyperbola</button>
+                    <button type="button" data-preset="-1.4,2.6" class="ifc-preset-btn px-2.5 py-1.5 rounded-lg bg-editorial dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cardinal text-left">Hyperbola + Ellipse</button>
+                  </div>
+                </div>
+
+                <!-- Colorbar Legend -->
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <div class="flex justify-between text-[10px] font-mono text-slate-500 mb-1">
+                    <span>S<sub>z</sub> = -1</span>
+                    <span>Photonic Spin S<sub>z</sub></span>
+                    <span>S<sub>z</sub> = +1</span>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full" style="background: linear-gradient(90deg, #1D4ED8 0%, #10B981 50%, #DC2626 100%);"></div>
+                </div>
+              </div>
+
+              <!-- 2D Isofrequency Canvas -->
+              <div class="lg:col-span-8 p-4 rounded-xl bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div class="w-full h-80 sm:h-96 relative">
+                  <canvas id="canvas-ifc" class="w-full h-full block"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== APP 3: EXTENSIBLE ROADMAP / ADD YOUR APP ==================== -->
+        <div id="app-panel-app3" class="app-panel">
+          <!--
+            DEVELOPER NOTE FOR GITHUB PAGES EXPANSION:
+            To publish future standalone interactive apps, create a folder `/apps/` in your GitHub repository
+            (e.g., `/apps/fdf-waveguide/index.html` or `/apps/mnz-cylinder/index.html`) and update the `href`
+            attributes on the cards below to point directly to those HTML files.
+          -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800">Coming Soon &bull; /apps/fdf-waveguide/</span>
+              <h3 class="font-serif text-xl font-semibold text-ink dark:text-white">FDF Waveguide Dispersion &amp; Unidirectional Power Simulator</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Interactive solver for the Ferrite-Dielectric-Ferrite (FDF) waveguide characteristic equation (IEEE APMC 2023 &amp; Springer LNEE 2024), visualizing TE<sub>e</sub>, TE<sub>o+</sub>, and TE<sub>o&minus;</sub> modes, group velocity, and core confinement.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800">Coming Soon &bull; /apps/mnz-cylinder/</span>
+              <h3 class="font-serif text-xl font-semibold text-ink dark:text-white">MNZ Gyromagnetic Cylinder Scattering &amp; Absorption Calculator</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Interactive Jacobi&ndash;Anger Mie-scattering solver (Phys. Rev. A 2025) for computing Q<sub>abs</sub> and Q<sub>sct</sub> of subwavelength ferrite cylinders as a function of incident photonic spin S<sub>z</sub> and rod radius.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: TEACHING & MENTORING (#teaching)                   -->
+    <!-- ========================================================= -->
+    <section id="tab-teaching" class="tab-panel" aria-label="Teaching">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-2">Department of ECE &bull; NERIST</p>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink dark:text-white tracking-tight">
+            Teaching &amp; Academic Mentoring
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Undergraduate and postgraduate coursework in electromagnetics, microwave engineering, and wave physics, alongside thesis supervision at NERIST.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">UNDERGRADUATE CORE</span>
+            <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink dark:text-white">Electromagnetic Field Theory</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Vector calculus, electrostatics, magnetostatics, Maxwell&rsquo;s equations, uniform plane waves, polarization, reflection/refraction, and Poynting&rsquo;s theorem.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">LECTURES &amp; LABORATORY</span>
+            <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink dark:text-white">Microwave &amp; RF Engineering</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Transmission lines, Smith chart impedance matching, rectangular and circular waveguides, scattering parameters, ferrite isolators/circulators, and microwave bench measurements.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">UNDERGRADUATE / ELECTIVE</span>
+            <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink dark:text-white">Antennas &amp; Wave Propagation</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Radiation integrals, dipole and aperture antennas, phased arrays, microstrip patch antennas, and electromagnetic wave propagation in complex environments.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <span class="font-mono text-[11px] text-cardinal dark:text-red-400 font-semibold">POSTGRADUATE / RESEARCH</span>
+            <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink dark:text-white">Computational Electromagnetics &amp; Waveguide Physics</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Analytical dispersion modeling, FDTD/FEM numerical workflows (Python, MEEP, OpenEMS, CST), anisotropic/gyrotropic media, and nonreciprocal guided-wave structures.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prospective Students Callout -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-red-50/60 dark:bg-red-950/20 border border-red-200/80 dark:border-red-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-3xl">
+            <h3 class="font-serif text-2xl font-semibold text-ink dark:text-white">Prospective Students &amp; Research Projects</h3>
+            <p class="text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+              Motivated <strong class="font-semibold text-ink dark:text-white">B.Tech., M.Tech., and Ph.D.</strong> students interested in nonreciprocal microwaves, gyromagnetic metamaterials, photonic spin, or computational electromagnetics are encouraged to reach out via email at
+              <a href="mailto:rjs@nerist.ac.in" class="font-mono font-semibold text-cardinal dark:text-red-400 hover:underline">rjs@nerist.ac.in</a> with their CV and areas of interest.
+            </p>
+          </div>
+          <a href="#contact" data-route="contact" class="route-link shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-cardinal text-white text-xs sm:text-sm font-semibold hover:bg-cardinalDark transition-colors">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: CONTACT (#contact)                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-contact" class="tab-panel" aria-label="Contact">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-cardinal dark:text-red-400 font-semibold mb-2">Correspondence</p>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink dark:text-white tracking-tight">Contact</h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            For academic collaborations, student research inquiries, invited talks, or peer review.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- Official Email -->
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Official Email</p>
+              <a href="mailto:rjs@nerist.ac.in" class="mt-2 block font-mono text-base font-semibold text-cardinal dark:text-red-400 hover:underline">
+                rjs@nerist.ac.in
+              </a>
+            </div>
+            <button id="copy-email-btn" type="button"
+              class="w-fit inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-200 hover:border-cardinal transition-colors">
+              Copy Email
+            </button>
+          </div>
+
+          <!-- Official Phone -->
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Phone</p>
+              <a href="tel:+917002945383" class="mt-2 block font-mono text-base font-semibold text-ink dark:text-white hover:text-cardinal dark:hover:text-red-400 transition-colors">
+                +91 70029 45383
+              </a>
+            </div>
+            <button id="copy-phone-btn" type="button"
+              class="w-fit inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-200 hover:border-cardinal transition-colors">
+              Copy Phone
+            </button>
+          </div>
+
+          <!-- Official Office Address -->
+          <div class="p-6 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Office Address</p>
+            <address class="mt-2 not-italic text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+              Department of Electronics and Communication Engineering,<br />
+              North Eastern Regional Institute of Science and Technology (NERIST),<br />
+              Nirjuli, Arunachal Pradesh &ndash; 791109, India
+            </address>
+          </div>
+        </div>
+
+        <!-- Quick Message Composer (mailto:rjs@nerist.ac.in) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 max-w-3xl">
+          <h2 class="font-serif text-2xl font-semibold text-ink dark:text-white">Quick Message Composer</h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Prepares a pre-filled email addressed to <span class="font-mono text-cardinal dark:text-red-400">rjs@nerist.ac.in</span> in your default mail client.
+          </p>
+
+          <form id="contact-form" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="msg-name" class="block text-xs font-semibold text-inkSoft dark:text-slate-300 mb-1.5">Your Name</label>
+                <input id="msg-name" type="text" required placeholder="e.g., Dr. A. Sharma"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-cardinal/25 focus:border-cardinal" />
+              </div>
+              <div>
+                <label for="msg-affiliation" class="block text-xs font-semibold text-inkSoft dark:text-slate-300 mb-1.5">Affiliation</label>
+                <input id="msg-affiliation" type="text" placeholder="e.g., NERIST / University"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-cardinal/25 focus:border-cardinal" />
+              </div>
+            </div>
+
+            <div>
+              <label for="msg-topic" class="block text-xs font-semibold text-inkSoft dark:text-slate-300 mb-1.5">Subject / Topic</label>
+              <select id="msg-topic"
+                class="w-full px-3.5 py-2.5 text-sm rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-cardinal/25 focus:border-cardinal">
+                <option value="Research Collaboration">Research Collaboration</option>
+                <option value="Student Research / Thesis Supervision">Student Research / Thesis Supervision</option>
+                <option value="Publication / Preprint Inquiry">Publication / Preprint Inquiry</option>
+                <option value="Coursework Inquiry">Coursework Inquiry</option>
+                <option value="General Correspondence">General Correspondence</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="msg-body" class="block text-xs font-semibold text-inkSoft dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="msg-body" rows="4" required placeholder="Write your message here..."
+                class="w-full px-3.5 py-2.5 text-sm rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-cardinal/25 focus:border-cardinal"></textarea>
+            </div>
+
+            <button type="submit"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cardinal text-white text-sm font-semibold hover:bg-cardinalDark transition-colors">
+              Open in Email Client
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== INSTITUTIONAL FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-7 bg-editorial dark:bg-slate-950/60">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 Rajarshi Sen &bull; Department of ECE, NERIST, Nirjuli, Arunachal Pradesh &bull; Hosted on GitHub Pages</p>
+      <div class="flex flex-wrap items-center gap-4 font-medium">
+        <a href="#home" data-route="home" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Home</a>
+        <a href="#research" data-route="research" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Research</a>
+        <a href="#publications" data-route="publications" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Publications</a>
+        <a href="#apps" data-route="apps" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Interactive Apps</a>
+        <a href="#teaching" data-route="teaching" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Teaching</a>
+        <a href="#contact" data-route="contact" class="route-link hover:text-cardinal dark:hover:text-red-400 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-ink dark:bg-cardinal text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    Copied to clipboard
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPTS ==================== -->
+  <script>
+    /**
+     * 1. ALL 6 EXACT PUBLICATIONS DATA
+     */
+    const PUBLICATIONS = [
+      {
+        id: 'tap-2026',
+        category: 'journal',
+        typeLabel: 'Journal Article',
+        venueBadge: 'IEEE TAP • 2026',
+        badgeStyle: 'bg-red-50 text-cardinal border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900',
+        year: '2026',
+        title: 'Poynting Vector Spin in a Gyromagnetic Medium and Its Impact on Backward Power Flow in Waveguiding Structures',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>IEEE Transactions on Antennas and Propagation</em>, vol. 74, no. 5, pp. 4644–4655, May 2026.',
+        doi: '10.1109/TAP.2026.3666814',
+        paperId: '',
+        abstract: 'Investigates the reactive power and spin of the instantaneous Poynting vector (IPV) in the bulk of a gyromagnetic medium, quantified using the Stokes plot method over the Poincaré circle. Analyzes backward power propagation in a ferrite-filled waveguide, derives an analytical expression for the real-power crossover point y_c, and demonstrates opposing surface currents and nonuniform wave impedance across the waveguide cross section as well as nonreciprocal air–ferrite surface waves.',
+        bibtex: `@article{sen2026poynting,
+  author  = {Sen, Rajarshi and Pendharker, Sarang},
+  title   = {Poynting Vector Spin in a Gyromagnetic Medium and Its Impact on Backward Power Flow in Waveguiding Structures},
+  journal = {IEEE Transactions on Antennas and Propagation},
+  volume  = {74},
+  number  = {5},
+  pages   = {4644--4655},
+  month   = {May},
+  year    = {2026},
+  doi     = {10.1109/TAP.2026.3666814}
+}`
+      },
+      {
+        id: 'pra-2025',
+        category: 'journal',
+        typeLabel: 'Journal Article',
+        venueBadge: 'Phys. Rev. A • 2025',
+        badgeStyle: 'bg-red-50 text-cardinal border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900',
+        year: '2025',
+        title: 'Photonic-spin-governed absorption in a μ-near-zero subwavelength gyromagnetic cylinder',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>Physical Review A</em>, vol. 112, no. 2, 023506, August 2025.',
+        doi: '10.1103/8kyf-gcd1',
+        paperId: '',
+        abstract: 'Shows that subwavelength gyromagnetic cylindrical rods exhibit strong narrowband absorption with diminished scattering near the μ-near-zero (MNZ) frequency, governed by the photonic spin of the incident wave. Demonstrates nonreciprocal reflection from an array of gyromagnetic rods over a reflecting plane and experimentally validates spin-dependent unidirectional absorption using a single 2 mm N32 ferrite rod inside a substrate-integrated waveguide (SIW) isolator at 8 GHz.',
+        bibtex: `@article{sen2025photonic,
+  author  = {Sen, Rajarshi and Pendharker, Sarang},
+  title   = {Photonic-spin-governed absorption in a $\\mu$-near-zero subwavelength gyromagnetic cylinder},
+  journal = {Physical Review A},
+  volume  = {112},
+  number  = {2},
+  pages   = {023506},
+  month   = {Aug},
+  year    = {2025},
+  doi     = {10.1103/8kyf-gcd1}
+}`
+      },
+      {
+        id: 'lnee-2024',
+        category: 'chapter',
+        typeLabel: 'Book Chapter',
+        venueBadge: 'Springer LNEE • 2024',
+        badgeStyle: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+        year: '2024',
+        title: 'Gyrotropic Confinement in Gyromagnetic Medium-Encased Dielectric Structures',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>Advances in Photonics Integrated Circuits, LASER and Applications</em>, Lecture Notes in Electrical Engineering, vol. 1241, Ch. 9, pp. 73–80, Springer Nature Singapore, 2024.',
+        doi: '10.1007/978-981-97-6164-7_9',
+        paperId: '',
+        abstract: 'Uses photonic spin and isofrequency curves to investigate strong gyrotropy (|κ\'| > |μ\'|) in ferrite for suppressing bulk mode propagation and inducing evanescence. Proposes a miniaturized, cutoff-less, oppositely biased ferrite-encased dielectric waveguide exhibiting strong nonreciprocal dispersion characteristics suitable for microwave-to-optical isolators, circulators, and phase shifters.',
+        bibtex: `@incollection{sen2024gyrotropic,
+  author    = {Sen, Rajarshi and Pendharker, Sarang},
+  title     = {Gyrotropic Confinement in Gyromagnetic Medium-Encased Dielectric Structures},
+  booktitle = {Advances in Photonics Integrated Circuits, LASER and Applications},
+  series    = {Lecture Notes in Electrical Engineering},
+  volume    = {1241},
+  pages     = {73--80},
+  publisher = {Springer Nature Singapore},
+  year      = {2024},
+  doi       = {10.1007/978-981-97-6164-7_9}
+}`
+      },
+      {
+        id: 'apmc-2023',
+        category: 'conference',
+        typeLabel: 'Conference Proceeding',
+        venueBadge: 'IEEE APMC • 2023',
+        badgeStyle: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+        year: '2023',
+        title: 'Nonreciprocal Ferrite-Dielectric-Ferrite Waveguide with Unidirectional Power Flow',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>2023 Asia-Pacific Microwave Conference (APMC)</em>, IEEE, 2023.',
+        doi: '10.1109/APMC57107.2023.10496274',
+        paperId: '',
+        abstract: 'Reports a tunable Ferrite-Dielectric-Ferrite (FDF) waveguide utilizing strong gyrotropy-enforced evanescence in YIG claddings to confine TE modes in a low-permittivity Rogers RT5880 dielectric core. Demonstrates unidirectional forward power flow for both forward and backward phase propagation modes along with negative group velocity for the backward propagating mode.',
+        bibtex: `@inproceedings{sen2023nonreciprocal,
+  author    = {Sen, Rajarshi and Pendharker, Sarang},
+  title     = {Nonreciprocal Ferrite-Dielectric-Ferrite Waveguide with Unidirectional Power Flow},
+  booktitle = {2023 Asia-Pacific Microwave Conference (APMC)},
+  publisher = {IEEE},
+  year      = {2023},
+  doi       = {10.1109/APMC57107.2023.10496274}
+}`
+      },
+      {
+        id: 'apmc-2022',
+        category: 'conference',
+        typeLabel: 'Conference Proceeding',
+        venueBadge: 'APMC • 2022',
+        badgeStyle: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+        year: '2022',
+        title: 'Gyrotropy Supported Wave Propagation in Antiferromagnets',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>Proceedings of 2022 Asia-Pacific Microwave Conference (APMC)</em>, WE1-F6-5, pp. 85–87, IEICE/IEEE, 2022.',
+        doi: '',
+        paperId: 'WE1-F6-5',
+        abstract: 'Classifies frequency regimes in antiferromagnetic MnF2 based on permeability tensor signs and demonstrates a gyrotropy-supported propagating mode even when all three diagonal permeability components are negative (|κ| > sqrt(μ_x μ_y)). Maps 3D photonic-spin profiles and shows asymmetric squinted photonic spin and opposite Poynting vector displacement in an MnF2-filled parallel-plate waveguide.',
+        bibtex: `@inproceedings{sen2022antiferromagnets,
+  author    = {Sen, Rajarshi and Pendharker, Sarang},
+  title     = {Gyrotropy Supported Wave Propagation in Antiferromagnets},
+  booktitle = {Proceedings of 2022 Asia-Pacific Microwave Conference (APMC)},
+  pages     = {85--87},
+  publisher = {IEICE/IEEE},
+  year      = {2022}
+}`
+      },
+      {
+        id: 'pra-2022',
+        category: 'journal',
+        typeLabel: 'Journal Article',
+        venueBadge: 'Phys. Rev. A • 2022',
+        badgeStyle: 'bg-red-50 text-cardinal border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900',
+        year: '2022',
+        title: 'Gyrotropy-governed isofrequency surfaces and photonic spin in gyromagnetic media',
+        authors: '<strong>Rajarshi Sen</strong>, Sarang Pendharker',
+        venue: '<em>Physical Review A</em>, vol. 105, no. 2, 023528, February 2022.',
+        doi: '10.1103/PhysRevA.105.023528',
+        paperId: '',
+        abstract: 'Investigates how off-diagonal gyrotropic terms in the permeability tensor govern the existence and topology of elliptical and hyperbolic isofrequency surfaces, either suppressing an existing surface or supporting an otherwise nonexistent one. Reveals material-locked photonic spin that violates spin-momentum locking, leading to asymmetric mode profiles and gyrotropy-induced cutoff in ferrite-filled waveguides.',
+        bibtex: `@article{sen2022gyrotropy,
+  author  = {Sen, Rajarshi and Pendharker, Sarang},
+  title   = {Gyrotropy-governed isofrequency surfaces and photonic spin in gyromagnetic media},
+  journal = {Physical Review A},
+  volume  = {105},
+  number  = {2},
+  pages   = {023528},
+  month   = {Feb},
+  year    = {2022},
+  doi     = {10.1103/PhysRevA.105.023528}
+}`
+      }
+    ];
+
+    /**
+     * 2. HASH-ROUTED 6-TAB NAVIGATION ENGINE
+     */
+    const VALID_ROUTES = {
+      home: 'Rajarshi Sen | Assistant Professor, Dept. of ECE, NERIST',
+      research: 'Research | Rajarshi Sen — NERIST',
+      publications: 'Publications | Rajarshi Sen — NERIST',
+      apps: 'Interactive Apps | Rajarshi Sen — NERIST',
+      teaching: 'Teaching | Rajarshi Sen — NERIST',
+      contact: 'Contact | Rajarshi Sen — NERIST'
+    };
+
+    function activateRoute(route, updateHash) {
+      const target = VALID_ROUTES[route] ? route : 'home';
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${target}`);
+      });
+
+      // Desktop nav: active Cardinal Red underline
+      document.querySelectorAll('.nav-tab').forEach((link) => {
+        const isActive = link.getAttribute('data-route') === target;
+        if (isActive) {
+          link.classList.add('border-cardinal', 'text-cardinal', 'dark:border-red-400', 'dark:text-red-400', 'font-semibold');
+          link.classList.remove('border-transparent', 'text-inkSoft', 'dark:text-slate-300', 'hover:text-cardinal', 'dark:hover:text-red-400');
+        } else {
+          link.classList.remove('border-cardinal', 'text-cardinal', 'dark:border-red-400', 'dark:text-red-400', 'font-semibold');
+          link.classList.add('border-transparent', 'text-inkSoft', 'dark:text-slate-300', 'hover:text-cardinal', 'dark:hover:text-red-400');
+        }
+      });
+
+      // Mobile nav
+      document.querySelectorAll('.mobile-nav-tab').forEach((link) => {
+        const isActive = link.getAttribute('data-route') === target;
+        if (isActive) {
+          link.classList.add('bg-red-50', 'dark:bg-red-950/40', 'text-cardinal', 'dark:text-red-400', 'font-semibold');
+          link.classList.remove('text-inkSoft', 'dark:text-slate-200');
+        } else {
+          link.classList.remove('bg-red-50', 'dark:bg-red-950/40', 'text-cardinal', 'dark:text-red-400', 'font-semibold');
+          link.classList.add('text-inkSoft', 'dark:text-slate-200');
+        }
+      });
+
+      document.title = VALID_ROUTES[target];
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.pushState(null, '', `#${target}`);
+      }
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      // Redraw interactive canvases when entering #apps
+      if (target === 'apps') {
+        setTimeout(() => {
+          drawWaveguideApp();
+          drawIsofrequencyApp();
+        }, 50);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getRouteFromHash() {
+      const hash = (window.location.hash || '#home').replace('#', '').toLowerCase();
+      return VALID_ROUTES[hash] ? hash : 'home';
+    }
+
+    /**
+     * 3. TOAST & CLIPBOARD UTILITIES
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Could not copy automatically');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /**
+     * 4. PUBLICATIONS RENDERING, FILTERING & SEARCH
+     */
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function renderPublications() {
+      const container = document.getElementById('publications-list');
+      if (!container) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PUBLICATIONS.filter((pub) => {
+        const matchesCat = activeFilter === 'all' || pub.category === activeFilter;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return [pub.title, pub.venue, pub.abstract, pub.year, pub.venueBadge].join(' ').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-10 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No publications match your search.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((pub) => {
+        const doiBtn = pub.doi
+          ? `<a href="https://doi.org/${pub.doi}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-cardinal dark:text-red-400 hover:border-cardinal transition-colors">
+               DOI &nearr;
+             </a>`
+          : `<span class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-mono bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">Paper ${pub.paperId}</span>`;
+
+        return `
+          <article class="p-5 sm:p-6 rounded-xl bg-editorial dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold border ${pub.badgeStyle}">${pub.venueBadge}</span>
+              <span class="text-xs font-mono text-slate-400">&bull; ${pub.typeLabel}</span>
+            </div>
+            <h2 class="font-serif text-lg sm:text-[19px] font-semibold text-ink dark:text-white leading-snug">${pub.title}</h2>
+            <p class="mt-1.5 text-sm text-inkSoft dark:text-slate-300">${pub.authors}</p>
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">${pub.venue}</p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              ${doiBtn}
+              <button type="button" data-toggle-abstract="${pub.id}" aria-expanded="false"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-200 hover:border-cardinal transition-colors">
+                Abstract
+              </button>
+              <button type="button" data-toggle-bib="${pub.id}" aria-expanded="false"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-inkSoft dark:text-slate-200 hover:border-cardinal transition-colors">
+                BibTeX
+              </button>
+            </div>
+
+            <div id="abs-${pub.id}" class="hidden mt-4 p-4 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-inkSoft dark:text-slate-300 leading-relaxed">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Abstract</span>
+              ${pub.abstract}
+            </div>
+
+            <div id="bib-${pub.id}" class="hidden mt-4 rounded-lg bg-paper dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-200 dark:border-slate-800 bg-editorial dark:bg-slate-900">
+                <span class="font-mono text-[11px] text-slate-500">BibTeX</span>
+                <button type="button" data-copy-bib="${pub.id}"
+                  class="px-2.5 py-1 rounded text-[11px] font-semibold bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-ink dark:text-white hover:border-cardinal transition-colors">
+                  Copy BibTeX
+                </button>
+              </div>
+              <pre class="p-3.5 text-xs font-mono text-inkSoft dark:text-slate-300 overflow-x-auto leading-relaxed"><code>${escapeHtml(pub.bibtex)}</code></pre>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 5. INTERACTIVE APP 1: FERRITE-FILLED WAVEGUIDE TE10 VISUALIZER (IEEE TAP 2026)
+     */
+    let wgDirection = 1; // +1 Forward (+x), -1 Backward (-x)
+
+    function setupCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(rect.width, 220);
+      const h = Math.max(rect.height, 180);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawWaveguideApp() {
+      const cPower = document.getElementById('canvas-wg-power');
+      const cHeat = document.getElementById('canvas-wg-heatmap');
+      const cStokes = document.getElementById('canvas-wg-stokes');
+      if (!cPower || !cHeat || !cStokes) return;
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const kappa = parseFloat(document.getElementById('wg-kappa').value);
+      const mu = parseFloat(document.getElementById('wg-mu').value);
+      const a_mm = parseFloat(document.getElementById('wg-width').value);
+      const heatMode = document.getElementById('wg-heatmap-mode').value;
+
+      document.getElementById('wg-kappa-val').textContent = kappa.toFixed(2);
+      document.getElementById('wg-mu-val').textContent = mu.toFixed(2);
+      document.getElementById('wg-width-val').textContent = a_mm.toFixed(1);
+
+      const f = 7e9;
+      const c0 = 2.99792458e8;
+      const k0 = (2 * Math.PI * f) / c0;
+      const eps_f = 15.0;
+      const a = a_mm * 1e-3;
+      const ky = Math.PI / a;
+      const muEff = (mu * mu - kappa * kappa) / mu;
+      const kxSq = k0 * k0 * eps_f * muEff - ky * ky;
+
+      document.getElementById('wg-mueff-out').textContent = muEff.toFixed(3);
+
+      const badge = document.getElementById('wg-status-badge');
+      const isCutoff = kxSq <= 0 || muEff <= 0;
+
+      if (isCutoff) {
+        badge.textContent = 'Gyrotropy-Induced Cutoff';
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-red-50 text-cardinal border border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800';
+        document.getElementById('wg-kx-out').textContent = '0 (Cutoff)';
+        document.getElementById('wg-yc-out').textContent = 'N/A';
+
+        [cPower, cHeat, cStokes].forEach((c) => {
+          const { ctx, w, h } = setupCanvas(c);
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+          ctx.font = '12px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Mode in Cutoff (kx² ≤ 0)', w / 2, h / 2);
+        });
+        return;
+      }
+
+      badge.textContent = wgDirection > 0 ? 'Propagating (+x)' : 'Propagating (-x)';
+      badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
+
+      const kxMag = Math.sqrt(kxSq);
+      const kx = wgDirection * kxMag;
+      document.getElementById('wg-kx-out').textContent = (kx / k0).toFixed(3);
+
+      // Analytical crossover point yc = (a/pi) * arctan(mu * kx / (kappa * ky))
+      let yc = null;
+      if (Math.abs(kappa) > 1e-4) {
+        yc = (a / Math.PI) * Math.atan((mu * kx) / (kappa * ky));
+        document.getElementById('wg-yc-out').textContent = `${(yc * 1e3).toFixed(2)} mm`;
+      } else {
+        document.getElementById('wg-yc-out').textContent = 'Wall (No Backflow)';
+      }
+
+      // Compute profiles across y in [-a/2, a/2]
+      const N = 160;
+      const ys = [];
+      const PxArr = [];
+      const PyArr = [];
+      const EzArr = [];
+      const HyArr = [];
+      const SzArr = [];
+      const denom = mu * mu - kappa * kappa;
+
+      let maxP = 1e-12;
+      let maxS0 = 1e-12;
+
+      for (let i = 0; i <= N; i++) {
+        const y = -a / 2 + (a * i) / N;
+        const cosY = Math.cos(ky * y);
+        const sinY = Math.sin(ky * y);
+        const Ez = cosY;
+        const Hy = -(mu * kx * cosY - kappa * ky * sinY) / denom;
+        const HxImag = (mu * ky * sinY - kappa * kx * cosY) / denom; // j * HxImag
+
+        const Px = -0.5 * Ez * Hy;
+        const Py = 0.5 * Ez * HxImag;
+        const S0 = Math.sqrt(Px * Px + Py * Py);
+        // Normalized magnetic photonic spin Sz = 2 * HxImag * Hy / (HxImag^2 + Hy^2)
+        const hNorm = HxImag * HxImag + Hy * Hy + 1e-18;
+        const Sz = (-2 * HxImag * Hy) / hNorm;
+
+        ys.push(y);
+        PxArr.push(Px);
+        PyArr.push(Py);
+        EzArr.push(Ez);
+        HyArr.push(Hy);
+        SzArr.push(Sz);
+
+        if (Math.abs(Px) > maxP) maxP = Math.abs(Px);
+        if (S0 > maxS0) maxS0 = S0;
+      }
+
+      // ---- PLOT A: Re(Px) vs y ----
+      {
+        const { ctx, w, h } = setupCanvas(cPower);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 36, padR = 14, padT = 16, padB = 26;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+        const zeroY = padT + ph * 0.62;
+
+        // Grid & zero axis
+        ctx.strokeStyle = isDark ? '#334155' : '#CBD5E1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, zeroY);
+        ctx.lineTo(padL + pw, zeroY);
+        ctx.moveTo(padL + pw / 2, padT);
+        ctx.lineTo(padL + pw / 2, padT + ph);
+        ctx.stroke();
+
+        // Fill forward vs backward regions
+        for (let i = 0; i < N; i++) {
+          const x1 = padL + (i / N) * pw;
+          const x2 = padL + ((i + 1) / N) * pw;
+          const y1 = zeroY - (PxArr[i] / maxP) * (ph * 0.52);
+          const y2 = zeroY - (PxArr[i + 1] / maxP) * (ph * 0.52);
+          const isBackward = (wgDirection > 0 && PxArr[i] < 0) || (wgDirection < 0 && PxArr[i] > 0);
+          ctx.fillStyle = isBackward ? 'rgba(185, 28, 28, 0.22)' : 'rgba(15, 23, 42, 0.10)';
+          if (isDark && !isBackward) ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+          ctx.beginPath();
+          ctx.moveTo(x1, zeroY);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.lineTo(x2, zeroY);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Curve
+        ctx.strokeStyle = isDark ? '#F87171' : '#B91C1C';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const x = padL + (i / N) * pw;
+          const y = zeroY - (PxArr[i] / maxP) * (ph * 0.52);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Mark yc
+        if (yc !== null && Math.abs(yc) < a / 2) {
+          const xc = padL + ((yc + a / 2) / a) * pw;
+          ctx.strokeStyle = isDark ? '#FBBF24' : '#D97706';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(xc, padT);
+          ctx.lineTo(xc, padT + ph);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = isDark ? '#FBBF24' : '#B45309';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('yc', xc, padT + 10);
+        }
+
+        // Labels
+        ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`-a/2`, padL + 8, h - 6);
+        ctx.fillText(`y (mm)`, padL + pw / 2, h - 6);
+        ctx.fillText(`+a/2`, padL + pw - 8, h - 6);
+      }
+
+      // ---- PLOT B: 2D CROSS-SECTION HEATMAP ----
+      {
+        const { ctx, w, h } = setupCanvas(cHeat);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 24, padR = 12, padT = 14, padB = 26;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+
+        const titleEl = document.getElementById('wg-heatmap-title');
+        let arr = SzArr;
+        if (heatMode === 'hy') {
+          arr = HyArr;
+          titleEl.innerHTML = '(b) 2D Cross-Section: Re(H<sub>y</sub>)';
+        } else if (heatMode === 'ez') {
+          arr = EzArr;
+          titleEl.innerHTML = '(b) 2D Cross-Section: Re(E<sub>z</sub>)';
+        } else {
+          titleEl.innerHTML = '(b) 2D Cross-Section: Photonic Spin S<sub>z</sub>';
+        }
+
+        let maxVal = 1e-12;
+        arr.forEach((v) => { if (Math.abs(v) > maxVal) maxVal = Math.abs(v); });
+
+        for (let i = 0; i < N; i++) {
+          const norm = Math.max(-1, Math.min(1, arr[i] / maxVal));
+          ctx.fillStyle = spinColor(norm);
+          const x = padL + (i / N) * pw;
+          const colW = pw / N + 0.8;
+          ctx.fillRect(x, padT, colW, ph);
+        }
+
+        ctx.strokeStyle = isDark ? '#475569' : '#334155';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(padL, padT, pw, ph);
+
+        ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`-a/2`, padL + 8, h - 6);
+        ctx.fillText(`Waveguide Width y`, padL + pw / 2, h - 6);
+        ctx.fillText(`+a/2`, padL + pw - 8, h - 6);
+      }
+
+      // ---- PLOT C: STOKES POINCARE CIRCLE (S1 vs S3) ----
+      {
+        const { ctx, w, h } = setupCanvas(cStokes);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 - 4;
+        const R = Math.min(w, h) * 0.38;
+
+        // Unit Poincaré circle
+        ctx.strokeStyle = isDark ? '#334155' : '#CBD5E1';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Axes
+        ctx.beginPath();
+        ctx.moveTo(cx - R - 8, cy);
+        ctx.lineTo(cx + R + 8, cy);
+        ctx.moveTo(cx, cy - R - 8);
+        ctx.lineTo(cx, cy + R + 8);
+        ctx.stroke();
+
+        // Stokes cardioid trace normalized by max(S0^2)
+        const maxS0Sq = maxS0 * maxS0;
+        ctx.lineWidth = 2.4;
+        for (let i = 0; i < N; i++) {
+          const px1 = PxArr[i], py1 = PyArr[i];
+          const px2 = PxArr[i + 1], py2 = PyArr[i + 1];
+          const s1_1 = (px1 * px1 - py1 * py1) / maxS0Sq;
+          const s3_1 = (2 * px1 * py1) / maxS0Sq;
+          const s1_2 = (px2 * px2 - py2 * py2) / maxS0Sq;
+          const s3_2 = (2 * px2 * py2) / maxS0Sq;
+
+          const frac = i / N;
+          ctx.strokeStyle = `hsl(${15 + frac * 150}, 75%, ${isDark ? 58 : 42}%)`;
+          ctx.beginPath();
+          ctx.moveTo(cx + s1_1 * R, cy - s3_1 * R);
+          ctx.lineTo(cx + s1_2 * R, cy - s3_2 * R);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('S1', cx + R + 16, cy + 3);
+        ctx.fillText('S3', cx, cy - R - 10);
+      }
+    }
+
+    function spinColor(val) {
+      // val in [-1, 1]: blue (-1) -> emerald (0) -> cardinal red (+1)
+      if (val < 0) {
+        const t = val + 1; // 0 to 1
+        const r = Math.round(29 + t * (16 - 29));
+        const g = Math.round(78 + t * (185 - 78));
+        const b = Math.round(216 + t * (129 - 216));
+        return `rgb(${r},${g},${b})`;
+      } else {
+        const t = val; // 0 to 1
+        const r = Math.round(16 + t * (220 - 16));
+        const g = Math.round(185 + t * (38 - 185));
+        const b = Math.round(129 + t * (38 - 129));
+        return `rgb(${r},${g},${b})`;
+      }
+    }
+
+    /**
+     * 6. INTERACTIVE APP 2: GYROMAGNETIC ISOFREQUENCY & PHOTONIC SPIN EXPLORER (PHYS. REV. A 2022)
+     */
+    function drawIsofrequencyApp() {
+      const canvas = document.getElementById('canvas-ifc');
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const isDark = document.documentElement.classList.contains('dark');
+
+      const mu = parseFloat(document.getElementById('ifc-mu').value);
+      const kappa = parseFloat(document.getElementById('ifc-kappa').value);
+      document.getElementById('ifc-mu-val').textContent = mu.toFixed(2);
+      document.getElementById('ifc-kappa-val').textContent = kappa.toFixed(2);
+
+      // Regime badge
+      const badge = document.getElementById('ifc-regime-badge');
+      const strongGyrotropy = Math.abs(kappa) > Math.abs(mu);
+      if (mu >= 0) {
+        badge.textContent = strongGyrotropy
+          ? 'Elliptical Regime • Single Surface (|κ\'| > |μ\'|)'
+          : 'Elliptical Regime • Two Concentric Surfaces';
+      } else {
+        badge.textContent = strongGyrotropy
+          ? 'Hyperbolic Regime • Hyperbola + Gyrotropy-Supported Ellipse'
+          : 'Hyperbolic Regime • Single Hyperboloid';
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      const kMax = 10;
+      const scale = Math.min(w, h) * 0.42 / kMax;
+
+      // Grid & Axes
+      ctx.strokeStyle = isDark ? '#1E293B' : '#E2E8F0';
+      ctx.lineWidth = 1;
+      for (let g = -8; g <= 8; g += 4) {
+        ctx.beginPath();
+        ctx.moveTo(cx + g * scale, 16);
+        ctx.lineTo(cx + g * scale, h - 16);
+        ctx.moveTo(16, cy - g * scale);
+        ctx.lineTo(w - 16, cy - g * scale);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = isDark ? '#475569' : '#94A3B8';
+      ctx.beginPath();
+      ctx.moveTo(16, cy);
+      ctx.lineTo(w - 16, cy);
+      ctx.moveTo(cx, 16);
+      ctx.lineTo(cx, h - 16);
+      ctx.stroke();
+
+      // Solve biquadratic Eq. (2) of Phys. Rev. A 105, 023528 (2022) in X-Z plane (eps_r = 14)
+      const eps = 14.0;
+      const steps = 720;
+
+      for (let i = 0; i < steps; i++) {
+        const theta = (i / steps) * Math.PI * 2;
+        const s = Math.sin(theta);
+        const c = Math.cos(theta);
+        const s2 = s * s;
+        const c2 = c * c;
+
+        // A * (kr/k0)^4 + B * (kr/k0)^2 + C = 0
+        const A = c2 + mu * s2;
+        const B = -eps * (mu * (1 + c2) + (mu * mu - kappa * kappa) * s2);
+        const C = eps * eps * (mu * mu - kappa * kappa);
+
+        if (Math.abs(A) < 1e-6) continue;
+        const disc = B * B - 4 * A * C;
+        if (disc < 0) continue;
+        const sqrtD = Math.sqrt(disc);
+
+        const roots = [(-B + sqrtD) / (2 * A), (-B - sqrtD) / (2 * A)];
+        roots.forEach((kr2) => {
+          if (kr2 > 0) {
+            const kr = Math.sqrt(kr2);
+            if (kr > kMax) return;
+            const kx = kr * s;
+            const kz = kr * c;
+
+            // Magnetic field spin Sz from Eqs. (3)-(4)
+            const denomHy = eps * mu - kr2;
+            const denomHz = eps - kr2 * s2;
+            if (Math.abs(denomHy) < 1e-5 || Math.abs(denomHz) < 1e-5) return;
+            const hyImag = (-eps * kappa) / denomHy;
+            const hzReal = (-kr2 * c * s) / denomHz;
+            const h2 = 1 + hyImag * hyImag + hzReal * hzReal;
+            const sz = (2 * hyImag) / h2;
+
+            ctx.fillStyle = spinColor(Math.max(-1, Math.min(1, sz)));
+            ctx.fillRect(cx + kx * scale - 1.4, cy - kz * scale - 1.4, 2.8, 2.8);
+          }
+        });
+      }
+
+      // Axis labels
+      ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
+      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('kx / k0', w - 20, cy - 8);
+      ctx.textAlign = 'left';
+      ctx.fillText('kz / k0', cx + 8, 24);
+    }
+
+    /**
+     * 7. INITIALIZE ON WINDOW LOAD
+     */
+    window.onload = function () {
+      // Hash Routing
+      activateRoute(getRouteFromHash(), false);
+      window.addEventListener('hashchange', () => activateRoute(getRouteFromHash(), false));
+
+      document.querySelectorAll('.route-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const route = link.getAttribute('data-route');
+          if (route && VALID_ROUTES[route]) {
+            e.preventDefault();
+            activateRoute(route, true);
+          }
+        });
+      });
+
+      // Publications
+      renderPublications();
+      const filterBtns = document.querySelectorAll('.pub-filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-cardinal', 'text-white');
+            b.classList.add('text-slate-600', 'dark:text-slate-400');
+          });
+          btn.classList.add('bg-cardinal', 'text-white');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+          renderPublications();
+        });
+      });
+
+      const searchInput = document.getElementById('pub-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderPublications();
+        });
+      }
+
+      const pubList = document.getElementById('publications-list');
+      if (pubList) {
+        pubList.addEventListener('click', (e) => {
+          const absBtn = e.target.closest('[data-toggle-abstract]');
+          if (absBtn) {
+            const box = document.getElementById(`abs-${absBtn.getAttribute('data-toggle-abstract')}`);
+            if (box) absBtn.setAttribute('aria-expanded', String(!box.classList.toggle('hidden')));
+            return;
+          }
+          const bibBtn = e.target.closest('[data-toggle-bib]');
+          if (bibBtn) {
+            const box = document.getElementById(`bib-${bibBtn.getAttribute('data-toggle-bib')}`);
+            if (box) bibBtn.setAttribute('aria-expanded', String(!box.classList.toggle('hidden')));
+            return;
+          }
+          const copyBtn = e.target.closest('[data-copy-bib]');
+          if (copyBtn) {
+            const pub = PUBLICATIONS.find((p) => p.id === copyBtn.getAttribute('data-copy-bib'));
+            if (pub) copyText(pub.bibtex, 'BibTeX copied to clipboard');
+          }
+        });
+      }
+
+      // Interactive App Sub-Tabs
+      const appTabBtns = document.querySelectorAll('.app-tab-btn');
+      appTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetApp = btn.getAttribute('data-app');
+          document.querySelectorAll('.app-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === `app-panel-${targetApp}`);
+          });
+          appTabBtns.forEach((b) => {
+            b.classList.remove('bg-cardinal', 'text-white');
+            b.classList.add('bg-editorial', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-inkSoft', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-cardinal', 'text-white');
+          btn.classList.remove('bg-editorial', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-inkSoft', 'dark:text-slate-300');
+          if (targetApp === 'app1') setTimeout(drawWaveguideApp, 30);
+          if (targetApp === 'app2') setTimeout(drawIsofrequencyApp, 30);
+        });
+      });
+
+      // App 1 Listeners
+      ['wg-kappa', 'wg-mu', 'wg-width', 'wg-heatmap-mode'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', drawWaveguideApp);
+      });
+      const dirBtn = document.getElementById('wg-dir-btn');
+      if (dirBtn) {
+        dirBtn.addEventListener('click', () => {
+          wgDirection *= -1;
+          dirBtn.textContent = wgDirection > 0 ? '+x Forward' : '-x Backward';
+          drawWaveguideApp();
+        });
+      }
+
+      // App 2 Listeners
+      ['ifc-mu', 'ifc-kappa'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', drawIsofrequencyApp);
+      });
+      document.querySelectorAll('.ifc-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [m, k] = btn.getAttribute('data-preset').split(',');
+          document.getElementById('ifc-mu').value = m;
+          document.getElementById('ifc-kappa').value = k;
+          drawIsofrequencyApp();
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('tab-apps').classList.contains('active')) {
+          drawWaveguideApp();
+          drawIsofrequencyApp();
+        }
+      });
+
+      // Theme Toggle
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        if (document.getElementById('tab-apps').classList.contains('active')) {
+          drawWaveguideApp();
+          drawIsofrequencyApp();
+        }
+      }
+      document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleTheme);
+
+      // Mobile Drawer Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const hidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!hidden));
+        });
+      }
+
+      // Copy Email & Phone
+      document.getElementById('copy-email-btn')?.addEventListener('click', () => copyText('rjs@nerist.ac.in', 'Email copied: rjs@nerist.ac.in'));
+      document.getElementById('copy-phone-btn')?.addEventListener('click', () => copyText('+91 70029 45383', 'Phone copied: +91 70029 45383'));
+
+      // Quick Message Composer
+      document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('msg-name').value.trim();
+        const affiliation = document.getElementById('msg-affiliation').value.trim();
+        const topic = document.getElementById('msg-topic').value;
+        const body = document.getElementById('msg-body').value.trim();
+        const subject = `[${topic}] Inquiry from ${name}`;
+        const fullBody = `Dear Prof. Rajarshi Sen,\n\n${body}\n\nBest regards,\n${name}${affiliation ? `\n${affiliation}` : ''}`;
+        window.location.href = `mailto:rjs@nerist.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+        showToast('Opening your email client...');
+      });
+    };
+  </script>
+</body>
+</html>
